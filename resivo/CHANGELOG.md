@@ -1,4 +1,11 @@
-# Exivo Changelog
+# Resivo Changelog
+
+## [resivo Business API] - {PR_MERGE_DATE}
+
+- Moved from the exivo API to the resivo Business API (`https://api.resivo.io`), because dormakaba migrated exivo sites to resivo Business
+- Signs in with the OAuth client credentials of a resivo API client, the System ID preference is gone because the site is resolved from the credentials
+- Changing the door mode keeps the rest of the device configuration
+- The access log marks denied access
 
 ## [Raycast 2 API] - {PR_MERGE_DATE}
 

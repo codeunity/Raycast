@@ -2,7 +2,7 @@ import { Action, ActionPanel, Icon, List } from "@raycast/api";
 
 import { useMemo } from "react";
 import { AccessLogDetails } from "./components/AccessLogDetails";
-import { useAccessLogs } from "./exivoClient";
+import { useAccessLogs } from "./resivoClient";
 import { groupByComponent } from "./utils/accesslogData";
 
 export default function Command() {

@@ -8,11 +8,9 @@
 /* eslint-disable @typescript-eslint/ban-types */
 
 type ExtensionPreferences = {
-  /** System ID - Unique dormakaba exivo system id. */
-  "siteId": string,
-  /** Client ID - Your dormakaba exivo client id. */
+  /** Client ID - Client ID of a dormakaba resivo API client. */
   "clientId": string,
-  /** Client Secret - Your dormakaba exivo client secret. */
+  /** Client Secret - Client secret of a dormakaba resivo API client. */
   "clientSecret": string
 }
 
