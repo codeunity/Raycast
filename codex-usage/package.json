@@ -1,0 +1,132 @@
+{
+  "name": "codex-usage-local",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "ray build -e dist -o dist",
+    "dev": "ray develop",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.16.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "title": "Codex Usage",
+  "author": "michaelsilzle",
+  "description": "View ChatGPT Codex usage limits and reset times in the menu bar.",
+  "icon": "icon.png",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Developer Tools"
+  ],
+  "commands": [
+    {
+      "name": "usage",
+      "title": "Codex Usage in Menu Bar",
+      "description": "Monitor Codex usage for the active ChatGPT account.",
+      "mode": "menu-bar",
+      "interval": "5m",
+      "preferences": [
+        {
+          "name": "display",
+          "title": "Menu Bar Title",
+          "type": "dropdown",
+          "required": true,
+          "default": "session",
+          "data": [
+            {
+              "value": "session",
+              "title": "5-hour limit"
+            },
+            {
+              "value": "week",
+              "title": "Weekly limit"
+            },
+            {
+              "value": "both",
+              "title": "Both limits"
+            },
+            {
+              "value": "none",
+              "title": "Icon only"
+            }
+          ],
+          "description": "Menu Bar Title"
+        },
+        {
+          "name": "mode",
+          "title": "Usage Display Mode",
+          "type": "dropdown",
+          "required": true,
+          "default": "used",
+          "data": [
+            {
+              "value": "used",
+              "title": "Consumed"
+            },
+            {
+              "value": "left",
+              "title": "Remaining"
+            }
+          ],
+          "description": "Usage Display Mode"
+        },
+        {
+          "name": "style",
+          "title": "Menu Bar Icon",
+          "type": "dropdown",
+          "required": true,
+          "default": "color",
+          "data": [
+            {
+              "value": "color",
+              "title": "ChatGPT (White)"
+            },
+            {
+              "value": "mono",
+              "title": "Monochrome"
+            },
+            {
+              "value": "pie",
+              "title": "Pie chart"
+            }
+          ],
+          "description": "Menu Bar Icon"
+        },
+        {
+          "name": "timer",
+          "label": "Show time until reset",
+          "title": "",
+          "description": "Show time until reset",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "extras",
+          "label": "Show additional model limits",
+          "title": "",
+          "description": "Show additional model limits",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "type": "textfield",
+          "name": "binary",
+          "title": "Codex CLI Path",
+          "description": "Optional absolute path to the codex executable.",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
