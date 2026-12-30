@@ -4,6 +4,7 @@
 
 - Failing to mark an invoice as paid now shows the error message returned by FastBill
 - Submitting the form without touching the preselected date marks the invoice as paid instead of doing nothing
+- The first date change in the form is kept instead of being reset to today
 
 ## [Raycast 2 API] - {PR_MERGE_DATE}
 

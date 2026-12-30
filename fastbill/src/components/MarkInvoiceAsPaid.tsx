@@ -34,7 +34,7 @@ export const MarkInvoiceAsPaid: React.FC<MarkInvoiceAsPaidProps> = ({ invoice, o
         title="Paid at"
         max={new Date()}
         type={Form.DatePicker.Type.Date}
-        defaultValue={new Date()}
+        value={date}
         onChange={setDate}
       />
     </Form>
