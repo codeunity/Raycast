@@ -5,20 +5,24 @@
   "scripts": {
     "build": "ray build -e dist -o dist",
     "dev": "ray develop",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint"
   },
   "dependencies": {
     "@raycast/api": "^2.16.2"
   },
   "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
+    "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3"
   },
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "title": "Codex Usage",
-  "author": "michaelsilzle",
+  "author": "Michi-2124",
   "description": "View ChatGPT Codex usage limits and reset times in the menu bar.",
   "icon": "icon.png",
   "platforms": [
@@ -27,6 +31,7 @@
   "categories": [
     "Developer Tools"
   ],
+  "license": "MIT",
   "commands": [
     {
       "name": "usage",
