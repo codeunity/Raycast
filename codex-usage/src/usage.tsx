@@ -1,3 +1,4 @@
+import { alignRows } from "./alignment";
 import {
   Cache,
   Color,
@@ -43,8 +44,8 @@ function icon(w?: WindowUsage) {
     ' 44"/></svg>';
   return "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
 }
-function limitRow(refresh: () => Promise<void>) {
-  return (w: WindowUsage, i: number) => {
+function limitRows(items: WindowUsage[], refresh: () => Promise<void>) {
+  const rows = items.map((w, i) => {
     const label =
       w.windowDurationMins === 300
         ? "5-Hour"
@@ -55,17 +56,18 @@ function limitRow(refresh: () => Promise<void>) {
             : "Limit " + (i + 1);
     const value = prefs.mode === "left" ? 100 - w.usedPercent : w.usedPercent;
     const filled = Math.max(0, Math.min(22, Math.round((value * 22) / 100)));
-    const bar = "#".repeat(filled) + "-".repeat(22 - filled);
-    return (
-      <MenuBarExtra.Item
-        key={i}
-        icon={Icon.Gauge}
-        title={label.padEnd(6) + "  " + bar}
-        subtitle={percent(w) + "  ↻ " + (w.resetsAt ? duration(w) : "N/A")}
-        onAction={refresh}
-      />
-    );
-  };
+    // The figure dash (U+2012) matches the width of # in the macOS menu font.
+    const bar = "#".repeat(filled) + "\u2012".repeat(22 - filled);
+    return {
+      label,
+      bar,
+      usage: percent(w),
+      time: w.resetsAt ? duration(w) : "N/A",
+    };
+  });
+  return alignRows(rows).map((row, i) => (
+    <MenuBarExtra.Item key={i} icon={Icon.Gauge} {...row} onAction={refresh} />
+  ));
 }
 export default function Command() {
   const [data, setData] = useState(cached);
@@ -118,7 +120,7 @@ export default function Command() {
               : "Rate Limits · Consumed"
           }
         >
-          {all.map(limitRow(refresh))}
+          {limitRows(all, refresh)}
         </MenuBarExtra.Section>
       )}
       {prefs.extras &&
@@ -126,7 +128,7 @@ export default function Command() {
           .filter(([id, l]) => id !== "codex" && windows(l).length)
           .map(([id, l]) => (
             <MenuBarExtra.Section key={id} title={l.limitName || id}>
-              {windows(l).map(limitRow(refresh))}
+              {limitRows(windows(l), refresh)}
             </MenuBarExtra.Section>
           ))}
       <MenuBarExtra.Section
